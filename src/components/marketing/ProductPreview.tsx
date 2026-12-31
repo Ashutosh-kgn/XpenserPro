@@ -34,7 +34,7 @@ export function ProductPreview() {
           <span className="h-2.5 w-2.5 rounded-full bg-border" aria-hidden="true" />
           <span className="h-2.5 w-2.5 rounded-full bg-border" aria-hidden="true" />
           <span className="ml-2 font-mono text-[11px] text-muted-foreground">
-            finora.app / dashboard
+            XpenserPro.app / dashboard
           </span>
         </div>
         <Badge variant="gold">Demo Data · Illustrative Only</Badge>

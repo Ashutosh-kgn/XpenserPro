@@ -1,4 +1,4 @@
-# FINORA
+# XpenserPro
 
 **Your Money. Your Clarity. Your Future.**
 

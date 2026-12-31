@@ -1,7 +1,7 @@
-# FINORA — Product & Technical Specification (Loop 1: Discovery)
+# XpenserPro — Product & Technical Specification (Loop 1: Discovery)
 
 ## 1. Product Scope
-FINORA is a free, multi-user personal finance management and analytics platform focused on clarity, data accuracy, and security.
+XpenserPro is a free, multi-user personal finance management and analytics platform focused on clarity, data accuracy, and security.
 
 - **Public Marketing Experience:** `/`, `/features`, `/about`, `/faq`
 - **Authentication Experience:** `/login`, `/register`, `/forgot-password`

@@ -32,7 +32,7 @@ export function MarketingNav() {
         <Link
           href="/"
           className="rounded-md focus-visible:outline-2"
-          aria-label="FINORA home"
+          aria-label="XpenserPro home"
         >
           <FinoraLogo />
         </Link>

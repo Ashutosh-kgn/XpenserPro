@@ -1,4 +1,4 @@
-name: FINORA Security & CI
+name: XpenserPro Security & CI
 
 on:
   push:

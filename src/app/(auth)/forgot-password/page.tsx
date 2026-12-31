@@ -56,7 +56,7 @@ export default function ForgotPasswordPage() {
       <CardHeader className="pb-4">
         <CardTitle className="text-xl">Reset your password</CardTitle>
         <CardDescription>
-          Enter the email linked to your FINORA account and we&apos;ll send a
+          Enter the email linked to your XpenserPro account and we&apos;ll send a
           password reset link.
         </CardDescription>
       </CardHeader>

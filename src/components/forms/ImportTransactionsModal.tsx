@@ -197,7 +197,7 @@ export function ImportTransactionsModal({
         <div className="space-y-4">
           <p className="text-xs text-muted-foreground">
             Loaded <span className="font-mono text-foreground">{fileName}</span> (
-            {parsed.rows.length} rows). Match columns to FINORA fields:
+            {parsed.rows.length} rows). Match columns to XpenserPro fields:
           </p>
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">

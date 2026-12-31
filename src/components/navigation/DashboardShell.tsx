@@ -41,7 +41,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
-  const displayName = profile?.displayName || user?.displayName || "FINORA User";
+  const displayName = profile?.displayName || user?.displayName || "XpenserPro User";
   const email = profile?.email || user?.email || "";
   const initials = displayName
     .split(" ")
@@ -90,7 +90,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
             collapsed ? "justify-center" : "justify-between",
           )}
         >
-          <Link href="/dashboard" aria-label="FINORA dashboard">
+          <Link href="/dashboard" aria-label="XpenserPro dashboard">
             <FinoraLogo compact={collapsed} />
           </Link>
           {!collapsed ? (

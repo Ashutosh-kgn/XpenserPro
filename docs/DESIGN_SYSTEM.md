@@ -1,4 +1,4 @@
-# FINORA — Design System Specification (Loop 2: Design)
+# XpenserPro — Design System Specification (Loop 2: Design)
 
 ## 1. Design Direction
 Restrained hybrid dark/light fintech workspace inspired by Linear, Stripe, Revolut, and Apple.

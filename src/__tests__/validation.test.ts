@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { loginSchema, registerSchema } from "@/utils/validation";
 import { transactionFormSchema } from "@/utils/transactionValidation";
 
-describe("FINORA Zod validation schemas", () => {
+describe("XpenserPro Zod validation schemas", () => {
   it("validates login credentials", () => {
     expect(loginSchema.safeParse({ email: "a@b.com", password: "password1" }).success).toBe(true);
     expect(loginSchema.safeParse({ email: "bad", password: "123" }).success).toBe(false);

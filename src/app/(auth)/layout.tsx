@@ -10,7 +10,7 @@ export default function AuthLayout({
   return (
     <div className="flex min-h-screen flex-col bg-background">
       <header className="mx-auto flex h-16 w-full max-w-5xl items-center justify-between px-5 sm:px-6">
-        <Link href="/" aria-label="FINORA home">
+        <Link href="/" aria-label="XpenserPro home">
           <FinoraLogo />
         </Link>
         <div className="flex items-center gap-3">

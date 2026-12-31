@@ -222,7 +222,7 @@ export function TransactionsWorkspace() {
             size="sm"
             disabled={filtered.length === 0}
             onClick={() => {
-              downloadCsvFile("finora-transactions.csv", buildTransactionsCsv(filtered));
+              downloadCsvFile("XpenserPro-transactions.csv", buildTransactionsCsv(filtered));
               notify({ title: "Transactions exported to CSV", variant: "success" });
             }}
           >

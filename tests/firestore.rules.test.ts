@@ -13,7 +13,7 @@ let testEnv: RulesTestEnvironment;
 
 beforeAll(async () => {
   testEnv = await initializeTestEnvironment({
-    projectId: "finora-rules-test",
+    projectId: "XpenserPro-rules-test",
     firestore: {
       rules: fs.readFileSync(
         path.resolve(__dirname, "../firestore.rules"),
@@ -31,7 +31,7 @@ afterAll(async () => {
   await testEnv.cleanup();
 });
 
-describe("FINORA Firestore Security Rules", () => {
+describe("XpenserPro Firestore Security Rules", () => {
   it("denies unauthenticated read and write access", async () => {
     const anonDb = testEnv.unauthenticatedContext().firestore();
     await assertFails(getDoc(doc(anonDb, "users/userA/transactions/t1")));

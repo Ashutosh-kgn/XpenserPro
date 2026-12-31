@@ -19,8 +19,8 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "FINORA — Your Money. Your Clarity. Your Future.",
-    template: "%s | FINORA",
+    default: "XpenserPro — Your Money. Your Clarity. Your Future.",
+    template: "%s | XpenserPro",
   },
   description:
     "Track income, manage expenses, plan budgets, set savings goals, and understand your personal finances in one calm, secure workspace.",

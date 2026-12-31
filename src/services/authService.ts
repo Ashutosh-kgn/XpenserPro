@@ -78,7 +78,7 @@ export async function ensureUserWorkspace(
   const profile: UserProfile = {
     uid: user.uid,
     email: user.email ?? "",
-    displayName: displayNameOverride || user.displayName || "FINORA User",
+    displayName: displayNameOverride || user.displayName || "XpenserPro User",
     currency: "INR",
     createdAt: now,
     updatedAt: now,

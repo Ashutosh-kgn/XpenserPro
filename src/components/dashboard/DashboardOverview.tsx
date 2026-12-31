@@ -202,7 +202,7 @@ export function DashboardOverview() {
           <div className="flex flex-wrap items-center justify-end gap-2">
             <Link href="/intelligence">
               <Button size="sm" variant="outline">
-                FINORA Intelligence
+                XpenserPro Intelligence
               </Button>
             </Link>
             <Link href="/transactions?new=1">
@@ -432,7 +432,7 @@ export function DashboardOverview() {
               }
               description={
                 isFutureMonth
-                  ? "Future months do not invent transactions. Create budgets in Budgets or explore forecasts in FINORA Intelligence."
+                  ? "Future months do not invent transactions. Create budgets in Budgets or explore forecasts in XpenserPro Intelligence."
                   : "Record income, expenses, or transfers for this month to populate live summaries."
               }
               action={
@@ -484,7 +484,7 @@ export function DashboardOverview() {
         </CardContent>
       </Card>
 
-      {/* FINORA Intelligence insights strip */}
+      {/* XpenserPro Intelligence insights strip */}
       <Card>
         <CardContent className="flex flex-wrap items-center justify-between gap-4 py-4">
           <div className="flex items-start gap-3">
@@ -493,7 +493,7 @@ export function DashboardOverview() {
             </div>
             <div>
               <h2 className="text-sm font-semibold text-foreground">
-                FINORA Intelligence
+                XpenserPro Intelligence
               </h2>
               <p className="mt-0.5 text-xs text-muted-foreground">
                 Run on-device TensorFlow.js expense forecasts, anomaly detection,

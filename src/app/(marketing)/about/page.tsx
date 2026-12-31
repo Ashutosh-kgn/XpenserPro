@@ -5,7 +5,7 @@ import { Badge, Button } from "@/components/ui";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Learn about FINORA's principles: financial clarity, exact arithmetic, user privacy, and calm design.",
+    "Learn about XpenserPro's principles: financial clarity, exact arithmetic, user privacy, and calm design.",
 };
 
 export default function AboutPage() {
@@ -13,13 +13,13 @@ export default function AboutPage() {
     <main className="mx-auto w-full max-w-3xl px-5 py-16 sm:px-6 sm:py-20 space-y-10">
       <div>
         <Badge variant="muted" className="mb-4">
-          About FINORA
+          About XpenserPro
         </Badge>
         <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
           Calm, accurate personal finance software without the noise
         </h1>
         <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
-          FINORA was designed around a straightforward idea: managing personal
+          XpenserPro was designed around a straightforward idea: managing personal
           money should feel transparent, private, and mathematically reliable—not
           like an ad-heavy spreadsheet or a noisy social feed.
         </p>
@@ -43,7 +43,7 @@ export default function AboutPage() {
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
             Each user&apos;s workspace lives under their own Firebase user path
-            protected by deny-by-default Firestore Security Rules. FINORA does
+            protected by deny-by-default Firestore Security Rules. XpenserPro does
             not ask for live bank credentials.
           </p>
         </section>

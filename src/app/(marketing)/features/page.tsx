@@ -15,7 +15,7 @@ import { Badge, Button } from "@/components/ui";
 export const metadata: Metadata = {
   title: "Features",
   description:
-    "Explore transaction tracking, income and expense analytics, budgets, savings goals, accounts, and CSV/Excel imports in FINORA.",
+    "Explore transaction tracking, income and expense analytics, budgets, savings goals, accounts, and CSV/Excel imports in XpenserPro.",
 };
 
 const sections = [
@@ -67,7 +67,7 @@ export default function FeaturesPage() {
           Focused tools for organizing your entire financial life
         </h1>
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
-          Every module in FINORA reads from the same exact integer-paise ledger
+          Every module in XpenserPro reads from the same exact integer-paise ledger
           so balances, budgets, and reports stay consistent.
         </p>
       </div>

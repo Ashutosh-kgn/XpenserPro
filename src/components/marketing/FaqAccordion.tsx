@@ -11,9 +11,9 @@ export interface FaqItem {
 
 export const defaultFaqItems: FaqItem[] = [
   {
-    question: "Is FINORA free to use?",
+    question: "Is XpenserPro free to use?",
     answer:
-      "Yes. FINORA is completely free with no subscription tiers, hidden paywalls, or advertising.",
+      "Yes. XpenserPro is completely free with no subscription tiers, hidden paywalls, or advertising.",
   },
   {
     question: "How is my financial data kept private?",
@@ -21,19 +21,19 @@ export const defaultFaqItems: FaqItem[] = [
       "Every registered user receives an isolated workspace under their own Firebase user ID. Deny-by-default Firestore Security Rules prevent any account from reading or modifying another user's records.",
   },
   {
-    question: "Does FINORA connect directly to my bank account?",
+    question: "Does XpenserPro connect directly to my bank account?",
     answer:
-      "No. Accounts in FINORA are manual ledgers designed for clarity and privacy. You record transactions manually or import CSV/XLSX statements when convenient.",
+      "No. Accounts in XpenserPro are manual ledgers designed for clarity and privacy. You record transactions manually or import CSV/XLSX statements when convenient.",
   },
   {
-    question: "What currency and number formatting does FINORA support?",
+    question: "What currency and number formatting does XpenserPro support?",
     answer:
-      "FINORA defaults to Indian Rupees (INR) using exact integer paise storage and en-IN number formatting (for example, ₹1,50,000.00) to avoid floating-point rounding drift.",
+      "XpenserPro defaults to Indian Rupees (INR) using exact integer paise storage and en-IN number formatting (for example, ₹1,50,000.00) to avoid floating-point rounding drift.",
   },
   {
     question: "Can I import transactions from CSV or Excel?",
     answer:
-      "Yes. FINORA includes a guided CSV/XLSX import workflow with column mapping, validation, duplicate detection, and a preview step before anything is saved.",
+      "Yes. XpenserPro includes a guided CSV/XLSX import workflow with column mapping, validation, duplicate detection, and a preview step before anything is saved.",
   },
   {
     question: "How do budgets and financial reports work?",

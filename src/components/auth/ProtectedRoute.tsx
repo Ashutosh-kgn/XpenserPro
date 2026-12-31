@@ -34,7 +34,7 @@ export function ProtectedRoute({ children }: { children: React.ReactNode }) {
                 Add your public Firebase project credentials to{" "}
                 <code className="font-mono text-foreground">.env.local</code> (or
                 enable the local emulator) to sign in and unlock your private
-                FINORA dashboard.
+                XpenserPro dashboard.
               </CardDescription>
             </CardHeader>
             <CardContent className="flex flex-wrap gap-2">

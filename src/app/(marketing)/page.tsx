@@ -203,7 +203,7 @@ export default function MarketingHomePage() {
               Built like a real ledger, isolated for your peace of mind
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-              FINORA stores amounts as exact integer paise so ₹100.50 never
+              XpenserPro stores amounts as exact integer paise so ₹100.50 never
               turns into rounding drift. Internal account transfers stay
               separate from income and expenses, and Firestore Security Rules
               keep every user&apos;s workspace strictly private.

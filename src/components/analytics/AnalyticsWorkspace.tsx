@@ -98,7 +98,7 @@ export function AnalyticsWorkspace() {
   const handleExportCsv = () => {
     const csv = buildTransactionsCsv(filtered);
     const label = `${fromDate || "all"}_${toDate || "latest"}`;
-    downloadCsvFile(`finora-report-${label}.csv`, csv);
+    downloadCsvFile(`XpenserPro-report-${label}.csv`, csv);
     notify({
       title: "CSV report exported",
       description: `${filtered.length} transaction(s) downloaded.`,

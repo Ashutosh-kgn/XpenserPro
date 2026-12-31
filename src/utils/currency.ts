@@ -1,5 +1,5 @@
 /**
- * FINORA Financial Arithmetic & Formatting Utilities
+ * XpenserPro Financial Arithmetic & Formatting Utilities
  *
  * Monetary values are stored strictly as integer minor units (paise for INR)
  * to eliminate IEEE-754 floating-point rounding drift in totals and ledgers.

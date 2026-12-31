@@ -4,7 +4,7 @@ import { buildTransactionsCsv } from "@/utils/csvExport";
 import { MAX_AMOUNT_PAISE, rupeesToPaise } from "@/utils/currency";
 import { buildValidExpenses } from "@/ml/preprocessing";
 
-describe("FINORA security regression checks", () => {
+describe("XpenserPro security regression checks", () => {
   it("neutralizes spreadsheet formula injection in exported CSV cells", () => {
     const txs: Transaction[] = [
       {

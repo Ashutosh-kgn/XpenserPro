@@ -16,7 +16,7 @@ import type {
   RegressionMetrics,
 } from "./types";
 
-const MODEL_VERSION = "finora-tfjs-v1.0.0";
+const MODEL_VERSION = "XpenserPro-tfjs-v1.0.0";
 const MIN_MONTHS_FORECAST = 4;
 const MIN_MONTHS_DENSE = 6;
 const MIN_MONTHS_LSTM = 12;

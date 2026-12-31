@@ -6,7 +6,7 @@ import {
   safePercentage,
 } from "@/utils/currency";
 
-describe("FINORA currency & integer-paise math", () => {
+describe("XpenserPro currency & integer-paise math", () => {
   it("converts rupee strings and numbers into exact integer paise", () => {
     expect(rupeesToPaise(100.5)).toBe(10050);
     expect(rupeesToPaise("1,50,000.25")).toBe(15000025);

@@ -6,7 +6,7 @@ import { Badge, Button } from "@/components/ui";
 export const metadata: Metadata = {
   title: "FAQ",
   description:
-    "Answers to common questions about FINORA accounts, privacy, imports, INR formatting, budgets, and reports.",
+    "Answers to common questions about XpenserPro accounts, privacy, imports, INR formatting, budgets, and reports.",
 };
 
 export default function FaqPage() {
@@ -20,7 +20,7 @@ export default function FaqPage() {
           Frequently asked questions
         </h1>
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
-          Clear answers on how FINORA handles accounts, privacy, currency
+          Clear answers on how XpenserPro handles accounts, privacy, currency
           formatting, imports, and reporting.
         </p>
       </div>

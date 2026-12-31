@@ -26,22 +26,21 @@ export function FinoraLogo({
           className="fill-foreground"
         />
         <path
-          d="M7 16.5V7.5H16.5"
+          d="M7.5 7.5L16.5 16.5"
           className="stroke-background"
           strokeWidth="2.1"
           strokeLinecap="round"
-          strokeLinejoin="round"
         />
         <path
-          d="M7 12.2H13.2"
+          d="M16.5 7.5L7.5 16.5"
           className="stroke-income"
           strokeWidth="2.1"
           strokeLinecap="round"
         />
       </svg>
       {!compact ? (
-        <span className="text-sm font-semibold tracking-[0.14em] text-foreground">
-          FINORA
+        <span className="text-sm font-semibold tracking-[0.06em] text-foreground">
+          XpenserPro
         </span>
       ) : null}
     </span>

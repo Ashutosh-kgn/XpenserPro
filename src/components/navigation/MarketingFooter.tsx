@@ -72,7 +72,7 @@ export function MarketingFooter() {
             </li>
             <li>
               <a
-                href="mailto:support@finora.local"
+                href="mailto:support@XpenserPro.local"
                 className="hover:text-foreground transition-colors"
               >
                 Contact
@@ -84,7 +84,7 @@ export function MarketingFooter() {
 
       <div className="border-t border-border">
         <div className="mx-auto flex w-full max-w-6xl flex-col items-start justify-between gap-2 px-5 py-5 text-xs text-muted-foreground sm:flex-row sm:items-center sm:px-6">
-          <p>&copy; 2026 FINORA. Completely free personal finance platform.</p>
+          <p>&copy; 2026 XpenserPro. Completely free personal finance platform.</p>
           <p className="font-mono text-[11px]">Built for INR · Exact Integer Ledger</p>
         </div>
       </div>

@@ -1,14 +1,14 @@
-# FINORA Security Audit Report
+# XpenserPro Security Audit Report
 
 **Assessment Date:** 2026-12-31  
-**Target:** `e:\Std\FINORA` (Next.js 16.5.3, React 19.3.1, TypeScript 5, Firebase Client SDK, Cloud Firestore Rules v2, TensorFlow.js)  
+**Target:** `E:\Std\FINORA` (Next.js 16.5.3, React 19.3.1, TypeScript 5, Firebase Client SDK, Cloud Firestore Rules v2, TensorFlow.js)  
 **Readiness Status:** **RETESTED** (pending live Firebase Emulator rule execution & production console restrictions)
 
 ---
 
 ## 1. Executive Summary
 
-A source-code, configuration, dependency, and defensive vulnerability review was conducted across FINORA's frontend routes, Firebase integration, Firestore Security Rules, CSV/XLSX import/export pipeline, financial arithmetic engine, and client-side TensorFlow.js ML module. No hardcoded private credentials, service account JSON files, `dangerouslySetInnerHTML`/`eval` sinks, or npm dependency vulnerabilities (`0 vulnerabilities`) were found. Six code/configuration findings (4 Medium, 2 Low) were identified, remediated, and covered with regression tests.
+A source-code, configuration, dependency, and defensive vulnerability review was conducted across XpenserPro's frontend routes, Firebase integration, Firestore Security Rules, CSV/XLSX import/export pipeline, financial arithmetic engine, and client-side TensorFlow.js ML module. No hardcoded private credentials, service account JSON files, `dangerouslySetInnerHTML`/`eval` sinks, or npm dependency vulnerabilities (`0 vulnerabilities`) were found. Six code/configuration findings (4 Medium, 2 Low) were identified, remediated, and covered with regression tests.
 
 ## 2. Scope & Methodology
 

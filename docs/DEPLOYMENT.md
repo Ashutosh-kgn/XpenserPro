@@ -1,4 +1,4 @@
-# FINORA Deployment Guide (Vercel + Firebase)
+# XpenserPro Deployment Guide (Vercel + Firebase)
 
 ## 1. Firebase Backend Setup
 
@@ -27,7 +27,7 @@ This deploys:
 
 ## 3. Deploy Frontend to Vercel
 
-1. Push `FINORA/` to your Git repository (never commit `.env.local`).
+1. Push `XpenserPro/` to your Git repository (never commit `.env.local`).
 2. Import the project into [Vercel](https://vercel.com/) with framework preset **Next.js**.
 3. Add all `NEXT_PUBLIC_FIREBASE_*` environment variables from `.env.example` under **Project Settings → Environment Variables**.
 4. Deploy. `vercel.json` is preconfigured for `npm install` and `npm run build`.

@@ -149,7 +149,7 @@ export function IntelligenceWorkspace() {
         <div>
           <h1 className="flex items-center gap-2 text-2xl font-semibold tracking-tight text-foreground">
             <Sparkles className="h-5 w-5 text-gold" aria-hidden="true" />
-            FINORA Intelligence
+            XpenserPro Intelligence
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
             100% browser-side TensorFlow.js forecasting, anomaly detection, and neural categorization.

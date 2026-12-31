@@ -80,7 +80,7 @@ export default function LoginPage() {
   return (
     <Card className="w-full">
       <CardHeader className="pb-4">
-        <CardTitle className="text-xl">Sign in to FINORA</CardTitle>
+        <CardTitle className="text-xl">Sign in to XpenserPro</CardTitle>
         <CardDescription>
           Access your private financial ledger, budgets, and goals.
         </CardDescription>
@@ -164,7 +164,7 @@ export default function LoginPage() {
         </Button>
 
         <p className="text-center text-xs text-muted-foreground">
-          New to FINORA?{" "}
+          New to XpenserPro?{" "}
           <Link href="/register" className="font-medium text-foreground hover:underline">
             Create an account
           </Link>

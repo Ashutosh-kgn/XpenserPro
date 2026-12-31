@@ -8,7 +8,7 @@ import {
   transformMinMax,
 } from "@/ml/preprocessing";
 
-describe("FINORA TF.js ML preprocessing", () => {
+describe("XpenserPro TF.js ML preprocessing", () => {
   it("excludes internal transfers and invalid entries from expense series", () => {
     const txs: Transaction[] = [
       {

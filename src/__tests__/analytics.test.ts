@@ -49,7 +49,7 @@ const baseTx: Transaction[] = [
   },
 ];
 
-describe("FINORA financial analytics engine", () => {
+describe("XpenserPro financial analytics engine", () => {
   it("excludes internal transfers from income and expense totals", () => {
     const accounts: FinancialAccount[] = [
       {

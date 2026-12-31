@@ -1,4 +1,4 @@
-# FINORA Development Progress
+# XpenserPro Development Progress
 
 Methodology: **Loop Engineering** (`PLAN → DESIGN → DEVELOP → TEST → REVIEW → IMPROVE → REPEAT`)
 
@@ -25,10 +25,10 @@ Methodology: **Loop Engineering** (`PLAN → DESIGN → DEVELOP → TEST → REV
 | **17** | Deployment and documentation | **Completed** | `vercel.json`, `docs/DEPLOYMENT.md`, finalized `README.md`, and complete Stage 01–17 verification |
 
 ## Stage 01 Summary
-- **Location:** `e:\Std\FINORA` (isolated from StudySphere git history in `e:\Std`).
+- **Location:** `E:\Std\FINORA` (isolated from StudySphere git history in `e:\Std`).
 - **Installed Core Packages:** `firebase`, `lucide-react`, `clsx`, `tailwind-merge`, `class-variance-authority`, `zod`, `next-themes`, `sass` (dev).
 - **Created Infrastructure:**
-  - Exact `FINORA/` directory tree (`public/{images,animations,icons,models}`, `src/app/{(marketing),(auth),(dashboard)}`, `src/components/{ui,navigation,dashboard,charts,animations,forms,providers}`, `src/firebase`, `src/{hooks,services,store,types,utils,styles}`, `docs`).
+  - Exact `XpenserPro/` directory tree (`public/{images,animations,icons,models}`, `src/app/{(marketing),(auth),(dashboard)}`, `src/components/{ui,navigation,dashboard,charts,animations,forms,providers}`, `src/firebase`, `src/{hooks,services,store,types,utils,styles}`, `docs`).
   - `firebase.json`, `firestore.rules` (deny-by-default, owner-isolated, integer-paise checks), `firestore.indexes.json`.
   - `.env.example` and `.env.local` (empty placeholders).
   - `src/utils/currency.ts` (integer-paise exact arithmetic + `en-IN` INR formatting) and `src/types/finance.ts`.

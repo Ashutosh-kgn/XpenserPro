@@ -7,7 +7,7 @@ Methodology: **Loop Engineering** (`PLAN → DESIGN → DEVELOP → TEST → REV
 | Stage | Title | Status | Notes |
 |---|---|---|---|
 | **01** | Project setup and configuration | **Completed** | Next.js 16 + TS + Tailwind v4 + Sass + Firebase SDK + folder structure + rules + currency engine |
-| **02** | Design system and reusable components | **Completed** | `Button`, `Card`, `Badge`, `Input`, `Textarea`, `Select`, `Label`, `FieldError`, `Modal`, `ConfirmDialog`, `ToastProvider`, `Skeleton`, `EmptyState`, `StatCard`, `ThemeToggle`, `FinoraLogo` |
+| **02** | Design system and reusable components | **Completed** | `Button`, `Card`, `Badge`, `Input`, `Textarea`, `Select`, `Label`, `FieldError`, `Modal`, `ConfirmDialog`, `ToastProvider`, `Skeleton`, `EmptyState`, `StatCard`, `ThemeToggle`, `XpenserProLogo` |
 | **03** | Marketing landing page | **Completed** | `/`, `/features`, `/about`, `/faq`, `MarketingNav`, `MarketingFooter`, `ProductPreview` (labeled Demo Data), `FaqAccordion` |
 | **04** | Authentication and user profiles | **Completed** | Firebase Auth (email/password, Google, reset), `AuthProvider`, `ProtectedRoute`, Zod validation, INR profile & default category seeding |
 | **05** | Dashboard layout and navigation | **Completed** | Collapsible desktop sidebar + tooltips, mobile drawer (`Escape`), sticky glass top bar, search/notifications/Quick Add, all 9 protected `(dashboard)` routes |

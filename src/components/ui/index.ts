@@ -31,5 +31,5 @@ export {
   type SelectProps,
   type TextareaProps,
 } from "./input";
-export { FinoraLogo } from "./logo";
+export { XpenserProLogo } from "./logo";
 export { ThemeToggle } from "./theme-toggle";

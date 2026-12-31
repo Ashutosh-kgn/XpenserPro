@@ -4,7 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
-import { Button, FinoraLogo, ThemeToggle } from "@/components/ui";
+import { Button, XpenserProLogo, ThemeToggle } from "@/components/ui";
 import { cn } from "@/utils/cn";
 
 const navItems = [
@@ -34,7 +34,7 @@ export function MarketingNav() {
           className="rounded-md focus-visible:outline-2"
           aria-label="XpenserPro home"
         >
-          <FinoraLogo />
+          <XpenserProLogo />
         </Link>
 
         <nav

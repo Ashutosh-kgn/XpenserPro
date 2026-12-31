@@ -14,7 +14,7 @@ import {
   X,
 } from "lucide-react";
 import { useAuth } from "@/components/providers/AuthProvider";
-import { Button, FinoraLogo, Input, ThemeToggle, useToast } from "@/components/ui";
+import { Button, XpenserProLogo, Input, ThemeToggle, useToast } from "@/components/ui";
 import { logoutUser } from "@/services/authService";
 import { cn } from "@/utils/cn";
 import { dashboardNavItems } from "./dashboardNavConfig";
@@ -91,7 +91,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
           )}
         >
           <Link href="/dashboard" aria-label="XpenserPro dashboard">
-            <FinoraLogo compact={collapsed} />
+            <XpenserProLogo compact={collapsed} />
           </Link>
           {!collapsed ? (
             <Button
@@ -197,7 +197,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
           >
             <div className="flex h-16 items-center justify-between border-b border-border px-4">
               <Link href="/dashboard" onClick={() => setMobileOpen(false)}>
-                <FinoraLogo />
+                <XpenserProLogo />
               </Link>
               <Button
                 variant="ghost"

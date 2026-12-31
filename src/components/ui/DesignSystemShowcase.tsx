@@ -19,7 +19,7 @@ import {
   ConfirmDialog,
   EmptyState,
   FieldError,
-  FinoraLogo,
+  XpenserProLogo,
   Input,
   Label,
   Modal,
@@ -41,7 +41,7 @@ export function DesignSystemShowcase() {
     <main className="mx-auto w-full max-w-5xl px-6 py-12 space-y-10">
       <header className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-6">
         <div className="space-y-1.5">
-          <FinoraLogo />
+          <XpenserProLogo />
           <p className="font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">
             Stage 02 · Design System &amp; Reusable Components
           </p>

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
-import { FinoraLogo, ThemeToggle } from "@/components/ui";
+import { XpenserProLogo, ThemeToggle } from "@/components/ui";
 
 export default function AuthLayout({
   children,
@@ -11,7 +11,7 @@ export default function AuthLayout({
     <div className="flex min-h-screen flex-col bg-background">
       <header className="mx-auto flex h-16 w-full max-w-5xl items-center justify-between px-5 sm:px-6">
         <Link href="/" aria-label="XpenserPro home">
-          <FinoraLogo />
+          <XpenserProLogo />
         </Link>
         <div className="flex items-center gap-3">
           <Link

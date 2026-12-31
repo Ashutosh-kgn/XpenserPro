@@ -1,12 +1,12 @@
 import Link from "next/link";
-import { FinoraLogo } from "@/components/ui";
+import { XpenserProLogo } from "@/components/ui";
 
 export function MarketingFooter() {
   return (
     <footer className="border-t border-border bg-surface">
       <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-10 px-5 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
         <div className="space-y-3 sm:col-span-2 lg:col-span-1">
-          <FinoraLogo />
+          <XpenserProLogo />
           <p className="max-w-xs text-xs leading-relaxed text-muted-foreground">
             Your Money. Your Clarity. Your Future. A free, private personal
             finance workspace built for accurate everyday money tracking.

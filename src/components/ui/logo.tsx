@@ -1,6 +1,6 @@
 import { cn } from "@/utils/cn";
 
-export function FinoraLogo({
+export function XpenserProLogo({
   compact = false,
   className,
 }: {

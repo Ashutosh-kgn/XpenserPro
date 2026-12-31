@@ -5,6 +5,7 @@ import type {
   Transaction,
 } from "@/types/finance";
 import { paiseToRupees, safePercentage } from "./currency";
+import { getDaysAgoLocalISO, getLocalCurrentMonthKey } from "./dateTime";
 
 export type DateRangeKey = "30d" | "90d" | "ytd" | "all";
 
@@ -41,13 +42,11 @@ export interface CategoryBreakdownItem {
 
 function getCutoffDateIso(range: DateRangeKey): string | null {
   if (range === "all") return null;
-  const now = new Date();
   if (range === "ytd") {
-    return `${now.getFullYear()}-01-01`;
+    return `${new Date().getFullYear()}-01-01`;
   }
   const days = range === "30d" ? 30 : 90;
-  const cutoff = new Date(now.getTime() - days * 24 * 60 * 60 * 1000);
-  return cutoff.toISOString().slice(0, 10);
+  return getDaysAgoLocalISO(days);
 }
 
 export function filterTransactionsByRange(
@@ -60,9 +59,7 @@ export function filterTransactionsByRange(
 }
 
 export function getCurrentMonthKey(): string {
-  const now = new Date();
-  const month = String(now.getMonth() + 1).padStart(2, "0");
-  return `${now.getFullYear()}-${month}`;
+  return getLocalCurrentMonthKey();
 }
 
 /**

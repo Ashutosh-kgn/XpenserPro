@@ -19,6 +19,7 @@ import { CategoryDonutChart } from "@/components/charts/CategoryDonutChart";
 import { SpendingTrendChart } from "@/components/charts/SpendingTrendChart";
 import { MonthNavigator } from "@/components/dashboard/MonthNavigator";
 import { useAuth } from "@/components/providers/AuthProvider";
+import { useDateTime } from "@/components/providers/DateTimeProvider";
 import {
   Button,
   Card,
@@ -59,13 +60,15 @@ function formatComparison(currentPaise: number, prevPaise: number): string {
 
 export function DashboardOverview() {
   const { user, profile } = useAuth();
+  const { currentMonthKey: liveMonthKey, synced: clockSynced } = useDateTime();
   const shouldReduceMotion = useReducedMotion();
-  const currentMonthKey = React.useMemo(() => getCurrentMonthKey(), []);
+  const initialMonthKey = React.useMemo(() => getCurrentMonthKey(), []);
+  const currentMonthKey = clockSynced ? liveMonthKey : initialMonthKey;
   const [selectedYear, setSelectedYear] = React.useState<number>(() =>
-    Number(currentMonthKey.slice(0, 4)),
+    Number(initialMonthKey.slice(0, 4)),
   );
   const [selectedMonthIndex, setSelectedMonthIndex] = React.useState<number>(
-    () => Number(currentMonthKey.slice(5, 7)) - 1,
+    () => Number(initialMonthKey.slice(5, 7)) - 1,
   );
   const [snapshot, setSnapshot] = React.useState<WorkspaceSnapshot | null>(null);
   const [loading, setLoading] = React.useState(true);

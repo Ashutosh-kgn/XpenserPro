@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LiveYear } from "@/components/providers/DateTimeProvider";
 import { XpenserProLogo } from "@/components/ui";
 
 export function MarketingFooter() {
@@ -84,7 +85,7 @@ export function MarketingFooter() {
 
       <div className="border-t border-border">
         <div className="mx-auto flex w-full max-w-6xl flex-col items-start justify-between gap-2 px-5 py-5 text-xs text-muted-foreground sm:flex-row sm:items-center sm:px-6">
-          <p>&copy; 2026 XpenserPro. Completely free personal finance platform.</p>
+          <p>&copy; <LiveYear /> XpenserPro. Completely free personal finance platform.</p>
           <p className="font-mono text-[11px]">Built for INR · Exact Integer Ledger</p>
         </div>
       </div>

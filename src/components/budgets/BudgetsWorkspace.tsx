@@ -38,15 +38,14 @@ import { listCategories, listTransactions } from "@/services/transactionService"
 import type { Budget, BudgetPeriod, Category, Transaction } from "@/types/finance";
 import { getCurrentMonthKey } from "@/utils/analytics";
 import { formatINR, paiseToRupees, rupeesToPaise, safePercentage } from "@/utils/currency";
+import { getDaysAgoLocalISO } from "@/utils/dateTime";
 import { cn } from "@/utils/cn";
 
 function computeSpentPaise(
   budget: Budget,
   transactions: Transaction[],
 ): number {
-  const weekCutoff = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000)
-    .toISOString()
-    .slice(0, 10);
+  const weekCutoff = getDaysAgoLocalISO(7);
 
   return transactions
     .filter((tx) => {

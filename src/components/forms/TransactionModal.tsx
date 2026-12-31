@@ -19,6 +19,7 @@ import type {
   TransactionType,
 } from "@/types/finance";
 import { paiseToRupees, rupeesToPaise } from "@/utils/currency";
+import { getLocalTodayISO } from "@/utils/dateTime";
 import { transactionFormSchema } from "@/utils/transactionValidation";
 import { cn } from "@/utils/cn";
 import type { TransactionWriteInput } from "@/services/transactionService";
@@ -64,7 +65,7 @@ export function TransactionModal({
     initialTransaction?.categoryId ?? "",
   );
   const [date, setDate] = React.useState(
-    initialTransaction?.date ?? new Date().toISOString().slice(0, 10),
+    initialTransaction?.date ?? getLocalTodayISO(),
   );
   const [paymentMethod, setPaymentMethod] = React.useState<PaymentMethod>(
     initialTransaction?.paymentMethod ?? "upi",
@@ -100,7 +101,7 @@ export function TransactionModal({
     );
     const matchCats = categories.filter((c) => c.type === nextType);
     setCategoryId(initialTransaction?.categoryId ?? matchCats[0]?.id ?? "");
-    setDate(initialTransaction?.date ?? new Date().toISOString().slice(0, 10));
+    setDate(initialTransaction?.date ?? getLocalTodayISO());
     setPaymentMethod(initialTransaction?.paymentMethod ?? "upi");
     setAccountId(initialTransaction?.accountId ?? accounts[0]?.id ?? "general");
     setToAccountId(initialTransaction?.toAccountId ?? "");

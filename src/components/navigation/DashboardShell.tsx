@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
   Bell,
+  Clock,
   LogOut,
   Menu,
   PanelLeftClose,
@@ -14,6 +15,7 @@ import {
   X,
 } from "lucide-react";
 import { useAuth } from "@/components/providers/AuthProvider";
+import { useDateTime } from "@/components/providers/DateTimeProvider";
 import { Button, XpenserProLogo, Input, ThemeToggle, useToast } from "@/components/ui";
 import { logoutUser } from "@/services/authService";
 import { cn } from "@/utils/cn";
@@ -23,6 +25,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const { user, profile } = useAuth();
+  const { dateLabel, timeLabel, timezone, synced, resync } = useDateTime();
   const { notify } = useToast();
 
   const [collapsed, setCollapsed] = React.useState(false);
@@ -283,6 +286,26 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
+            {synced ? (
+              <button
+                type="button"
+                onClick={resync}
+                title={`Auto-synced local clock (${timezone}). Click to resync.`}
+                aria-label={`Live date and time: ${dateLabel} ${timeLabel}`}
+                className="hidden xl:inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface/80 px-2.5 py-1.5 text-[11px] font-mono text-muted-foreground hover:text-foreground transition-colors"
+                suppressHydrationWarning
+              >
+                <span
+                  className="h-1.5 w-1.5 rounded-full bg-income"
+                  aria-hidden="true"
+                />
+                <Clock className="h-3 w-3 shrink-0" aria-hidden="true" />
+                <span>{dateLabel}</span>
+                <span className="text-border">|</span>
+                <span>{timeLabel}</span>
+              </button>
+            ) : null}
+
             <Link href="/transactions?new=1">
               <Button size="sm" variant="income" className="h-8 px-3 text-xs">
                 <Plus className="h-3.5 w-3.5" aria-hidden="true" />

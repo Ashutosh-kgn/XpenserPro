@@ -89,24 +89,36 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
       >
         <div
           className={cn(
-            "flex h-16 items-center border-b border-border px-4",
-            collapsed ? "justify-center" : "justify-between",
+            "flex h-16 items-center border-b border-border",
+            collapsed ? "justify-center gap-1 px-2" : "justify-between px-4",
           )}
         >
           <Link href="/dashboard" aria-label="XpenserPro dashboard">
             <XpenserProLogo compact={collapsed} />
           </Link>
-          {!collapsed ? (
+          {collapsed ? (
+            <Button
+              variant="ghost"
+              size="icon"
+              className="h-7 w-7 shrink-0 text-muted-foreground"
+              aria-label="Expand sidebar"
+              title="Expand sidebar"
+              onClick={() => setCollapsed(false)}
+            >
+              <PanelLeftOpen className="h-4 w-4" aria-hidden="true" />
+            </Button>
+          ) : (
             <Button
               variant="ghost"
               size="icon"
               className="h-8 w-8 text-muted-foreground"
               aria-label="Collapse sidebar"
+              title="Collapse sidebar"
               onClick={() => setCollapsed(true)}
             >
               <PanelLeftClose className="h-4 w-4" aria-hidden="true" />
             </Button>
-          ) : null}
+          )}
         </div>
 
         <nav aria-label="Dashboard sections" className="flex-1 space-y-1 p-3">
@@ -141,17 +153,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
         </nav>
 
         <div className="border-t border-border p-3 space-y-2">
-          {collapsed ? (
-            <Button
-              variant="ghost"
-              size="icon"
-              className="w-full h-9 text-muted-foreground"
-              aria-label="Expand sidebar"
-              onClick={() => setCollapsed(false)}
-            >
-              <PanelLeftOpen className="h-4 w-4" aria-hidden="true" />
-            </Button>
-          ) : (
+          {!collapsed ? (
             <div className="flex items-center gap-2.5 rounded-lg bg-surface-muted/50 px-2.5 py-2">
               <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-foreground text-[11px] font-semibold text-background">
                 {initials}
@@ -165,7 +167,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
                 </p>
               </div>
             </div>
-          )}
+          ) : null}
 
           <Button
             variant="ghost"

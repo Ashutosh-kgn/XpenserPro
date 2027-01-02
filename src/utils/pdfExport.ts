@@ -1,0 +1,129 @@
+import type { Transaction } from "@/types/finance";
+import { formatINR } from "./currency";
+
+function escapeHtml(value: string): string {
+  return value
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
+
+/**
+ * Opens a clean, print-ready PDF statement in a new tab/window using the
+ * browser's native Print / Save as PDF engine (full INR ₹ glyph support,
+ * zero external font or bundle bloat).
+ */
+export function exportTransactionsToPdf(
+  transactions: Transaction[],
+  options: { userEmail?: string; title?: string } = {},
+): boolean {
+  if (typeof window === "undefined") return false;
+  const popup = window.open("", "_blank", "width=960,height=720");
+  if (!popup) return false;
+
+  let incomePaise = 0;
+  let expensePaise = 0;
+  for (const tx of transactions) {
+    if (tx.type === "income") incomePaise += tx.amountPaise;
+    if (tx.type === "expense") expensePaise += tx.amountPaise;
+  }
+  const netPaise = incomePaise - expensePaise;
+  const generatedAt = new Intl.DateTimeFormat("en-IN", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  }).format(new Date());
+
+  const rowsHtml = transactions
+    .map((tx) => {
+      const sign = tx.type === "income" ? "+" : tx.type === "expense" ? "−" : "";
+      const toneClass =
+        tx.type === "income"
+          ? "income"
+          : tx.type === "expense"
+            ? "expense"
+            : "transfer";
+      return `
+        <tr>
+          <td>${escapeHtml(tx.date)}</td>
+          <td>${escapeHtml(tx.title)}</td>
+          <td>${escapeHtml(tx.categoryName)}</td>
+          <td class="cap">${escapeHtml(tx.type)}</td>
+          <td class="cap">${escapeHtml(tx.paymentMethod.replaceAll("_", " "))}</td>
+          <td class="num ${toneClass}">${sign}${escapeHtml(formatINR(tx.amountPaise))}</td>
+        </tr>`;
+    })
+    .join("");
+
+  const html = `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>${escapeHtml(options.title ?? "XpenserPro Transaction Statement")}</title>
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; color: #111827; margin: 32px; }
+    .header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #10b981; padding-bottom: 16px; margin-bottom: 24px; }
+    .brand { font-size: 20px; font-weight: 700; }
+    .meta { font-size: 12px; color: #6b7280; text-align: right; line-height: 1.5; }
+    .summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 24px; }
+    .card { border: 1px solid #e5e7eb; border-radius: 10px; padding: 12px 14px; }
+    .label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: #6b7280; }
+    .val { font-size: 16px; font-weight: 700; margin-top: 4px; font-variant-numeric: tabular-nums; }
+    .income { color: #059669; }
+    .expense { color: #dc2626; }
+    .transfer { color: #2563eb; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280; border-bottom: 1px solid #d1d5db; padding: 8px 6px; }
+    td { padding: 8px 6px; border-bottom: 1px solid #f3f4f6; }
+    .num { text-align: right; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 600; white-space: nowrap; }
+    .cap { text-transform: capitalize; }
+    .footer { margin-top: 24px; font-size: 11px; color: #6b7280; text-align: center; }
+    @media print { body { margin: 16px; } }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div>
+      <div class="brand">XpenserPro</div>
+      <div style="font-size:13px;color:#4b5563;margin-top:4px;">${escapeHtml(options.title ?? "Transaction Statement")}</div>
+    </div>
+    <div class="meta">
+      ${options.userEmail ? `<div>Account: ${escapeHtml(options.userEmail)}</div>` : ""}
+      <div>Generated: ${escapeHtml(generatedAt)}</div>
+      <div>Records: ${transactions.length}</div>
+    </div>
+  </div>
+  <div class="summary">
+    <div class="card"><div class="label">Total Income</div><div class="val income">${escapeHtml(formatINR(incomePaise))}</div></div>
+    <div class="card"><div class="label">Total Expenses</div><div class="val expense">${escapeHtml(formatINR(expensePaise))}</div></div>
+    <div class="card"><div class="label">Net Cash Flow</div><div class="val">${escapeHtml(formatINR(netPaise))}</div></div>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Title</th>
+        <th>Category</th>
+        <th>Type</th>
+        <th>Method</th>
+        <th style="text-align:right;">Amount</th>
+      </tr>
+    </thead>
+    <tbody>
+      ${rowsHtml || '<tr><td colspan="6" style="text-align:center;color:#6b7280;">No transactions found.</td></tr>'}
+    </tbody>
+  </table>
+  <div class="footer">Generated by XpenserPro · Exact Integer INR Ledger</div>
+  <script>window.addEventListener("load", () => { setTimeout(() => { window.print(); }, 200); });</script>
+</body>
+</html>`;
+
+  popup.document.open();
+  popup.document.write(html);
+  popup.document.close();
+  return true;
+}

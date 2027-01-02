@@ -158,7 +158,7 @@ export default function RegisterPage() {
               id="register-password"
               type="password"
               autoComplete="new-password"
-              placeholder="At least 8 characters"
+              placeholder="Enter password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               error={errors.password}

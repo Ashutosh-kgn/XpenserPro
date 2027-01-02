@@ -4,6 +4,8 @@ import * as React from "react";
 import { useSearchParams } from "next/navigation";
 import {
   Download,
+  FileText,
+  Mail,
   Pencil,
   Plus,
   ReceiptText,
@@ -14,6 +16,7 @@ import {
 import { ImportTransactionsModal } from "@/components/forms/ImportTransactionsModal";
 import { TransactionModal } from "@/components/forms/TransactionModal";
 import { buildTransactionsCsv, downloadCsvFile } from "@/utils/csvExport";
+import { exportTransactionsToPdf } from "@/utils/pdfExport";
 import { useAuth } from "@/components/providers/AuthProvider";
 import {
   Badge,
@@ -197,6 +200,92 @@ export function TransactionsWorkspace() {
     }
   };
 
+  const handleExportPdf = () => {
+    const ok = exportTransactionsToPdf(filtered, {
+      userEmail: user?.email ?? undefined,
+      title: "XpenserPro Transaction Statement",
+    });
+    if (ok) {
+      notify({
+        title: "Print / Save as PDF window opened",
+        description: 'Choose "Save as PDF" as your destination.',
+        variant: "success",
+      });
+    } else {
+      notify({
+        title: "Pop-up blocked",
+        description: "Allow pop-ups for this site to export a PDF statement.",
+        variant: "error",
+      });
+    }
+  };
+
+  const handleExportEmail = async () => {
+    if (!user?.email) {
+      notify({
+        title: "No registered email found",
+        description: "Sign in with an account that has a verified email address.",
+        variant: "error",
+      });
+      return;
+    }
+
+    const csvContent = buildTransactionsCsv(filtered);
+    let incomePaise = 0;
+    let expensePaise = 0;
+    for (const tx of filtered) {
+      if (tx.type === "income") incomePaise += tx.amountPaise;
+      if (tx.type === "expense") expensePaise += tx.amountPaise;
+    }
+    const summaryText = [
+      `XpenserPro Transaction Export`,
+      `Account: ${user.email}`,
+      `Total records: ${filtered.length}`,
+      `Total Income: ${formatINR(incomePaise)}`,
+      `Total Expenses: ${formatINR(expensePaise)}`,
+      `Net Cash Flow: ${formatINR(incomePaise - expensePaise)}`,
+    ].join("\n");
+
+    try {
+      const response = await fetch("/api/export-email", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          to: user.email,
+          subject: "Your XpenserPro Transaction Export",
+          csvContent,
+          summaryText,
+          filename: "XpenserPro-transactions.csv",
+        }),
+      });
+      const data = (await response.json()) as { sent?: boolean; reason?: string };
+      if (response.ok && data.sent) {
+        notify({
+          title: `Export emailed to ${user.email}`,
+          variant: "success",
+        });
+        return;
+      }
+
+      // Honest fallback when RESEND_API_KEY is not configured on the server
+      downloadCsvFile("XpenserPro-transactions.csv", csvContent);
+      const mailto = `mailto:${encodeURIComponent(user.email)}?subject=${encodeURIComponent("XpenserPro Transaction Export")}&body=${encodeURIComponent(`${summaryText}\n\nNote: Attach the downloaded XpenserPro-transactions.csv file.`)}`;
+      window.location.href = mailto;
+      notify({
+        title: "Email draft prepared & CSV downloaded",
+        description:
+          "Server email sending needs RESEND_API_KEY configured; attach the downloaded CSV to the opened email draft.",
+        variant: "info",
+      });
+    } catch {
+      notify({
+        title: "Could not send export email",
+        description: "Try exporting CSV or PDF directly.",
+        variant: "error",
+      });
+    }
+  };
+
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4 border-b border-border pb-5">
@@ -228,6 +317,24 @@ export function TransactionsWorkspace() {
           >
             <Download className="h-3.5 w-3.5" aria-hidden="true" />
             Export CSV
+          </Button>
+          <Button
+            variant="outline"
+            size="sm"
+            disabled={filtered.length === 0}
+            onClick={handleExportPdf}
+          >
+            <FileText className="h-3.5 w-3.5" aria-hidden="true" />
+            Export PDF
+          </Button>
+          <Button
+            variant="outline"
+            size="sm"
+            disabled={filtered.length === 0}
+            onClick={handleExportEmail}
+          >
+            <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+            Email Export
           </Button>
           <Button
             variant="income"

@@ -1,11 +1,14 @@
 import { FirebaseError } from "firebase/app";
 import {
+  EmailAuthProvider,
   GoogleAuthProvider,
   createUserWithEmailAndPassword,
+  reauthenticateWithCredential,
   sendPasswordResetEmail,
   signInWithEmailAndPassword,
   signInWithPopup,
   signOut,
+  updatePassword,
   updateProfile,
   type User,
 } from "firebase/auth";
@@ -163,6 +166,28 @@ export async function requestPasswordReset(email: string): Promise<void> {
     );
   }
   await sendPasswordResetEmail(auth, email);
+}
+
+export async function changeUserPassword(input: {
+  currentPassword: string;
+  newPassword: string;
+}): Promise<void> {
+  const auth = getFirebaseAuth();
+  const user = auth?.currentUser;
+  if (!auth || !user || !user.email) {
+    throw new Error("Sign in with an email/password account to change your password.");
+  }
+  const hasPasswordProvider = user.providerData.some(
+    (p) => p.providerId === "password",
+  );
+  if (!hasPasswordProvider) {
+    throw new Error(
+      "This account uses Google Sign-In. Manage your password in your Google account settings.",
+    );
+  }
+  const credential = EmailAuthProvider.credential(user.email, input.currentPassword);
+  await reauthenticateWithCredential(user, credential);
+  await updatePassword(user, input.newPassword);
 }
 
 export async function logoutUser(): Promise<void> {

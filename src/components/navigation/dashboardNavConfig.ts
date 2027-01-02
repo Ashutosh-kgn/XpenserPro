@@ -8,7 +8,6 @@ import {
   Settings,
   SlidersHorizontal,
   Sparkles,
-  Wallet,
   type LucideIcon,
 } from "lucide-react";
 
@@ -27,6 +26,5 @@ export const dashboardNavItems: DashboardNavItem[] = [
   { label: "Savings Goals", href: "/goals", icon: PiggyBank },
   { label: "Analytics", href: "/analytics", icon: BarChart3 },
   { label: "Intelligence", href: "/intelligence", icon: Sparkles },
-  { label: "Accounts", href: "/accounts", icon: Wallet },
   { label: "Settings", href: "/settings", icon: Settings },
 ];

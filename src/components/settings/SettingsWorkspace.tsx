@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useTheme } from "next-themes";
 import {
   Download,
+  KeyRound,
   Plus,
   ShieldCheck,
   Tag,
@@ -26,6 +27,8 @@ import {
   useToast,
 } from "@/components/ui";
 import { isAppCheckConfigured } from "@/firebase/appCheck";
+import { changeUserPassword, formatFirebaseAuthError } from "@/services/authService";
+import { changePasswordSchema } from "@/utils/validation";
 import {
   deleteCustomCategory,
   exportWorkspaceBackupJson,
@@ -54,6 +57,13 @@ export function SettingsWorkspace() {
   const [newCatName, setNewCatName] = React.useState("");
   const [newCatType, setNewCatType] = React.useState<TransactionType>("expense");
   const [saving, setSaving] = React.useState(false);
+
+  // Change password state
+  const [currentPassword, setCurrentPassword] = React.useState("");
+  const [newPassword, setNewPassword] = React.useState("");
+  const [confirmNewPassword, setConfirmNewPassword] = React.useState("");
+  const [passwordError, setPasswordError] = React.useState<string | null>(null);
+  const [changingPassword, setChangingPassword] = React.useState(false);
 
   React.useEffect(() => {
     if (!user) return;
@@ -129,6 +139,36 @@ export function SettingsWorkspace() {
       notify({ title: `Deleted "${cat.name}"`, variant: "info" });
     } catch {
       notify({ title: "Could not delete category", variant: "error" });
+    }
+  };
+
+  const handleChangePassword = async (event: React.FormEvent) => {
+    event.preventDefault();
+    setPasswordError(null);
+    const parsed = changePasswordSchema.safeParse({
+      currentPassword,
+      newPassword,
+      confirmNewPassword,
+    });
+    if (!parsed.success) {
+      const firstIssue = parsed.error.issues[0]?.message ?? "Please check your entries.";
+      setPasswordError(firstIssue);
+      return;
+    }
+    setChangingPassword(true);
+    try {
+      await changeUserPassword({
+        currentPassword: parsed.data.currentPassword,
+        newPassword: parsed.data.newPassword,
+      });
+      setCurrentPassword("");
+      setNewPassword("");
+      setConfirmNewPassword("");
+      notify({ title: "Password updated successfully", variant: "success" });
+    } catch (error) {
+      setPasswordError(formatFirebaseAuthError(error));
+    } finally {
+      setChangingPassword(false);
     }
   };
 
@@ -363,32 +403,95 @@ export function SettingsWorkspace() {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <ShieldCheck className="h-4 w-4 text-income" aria-hidden="true" />
-              Security Status
+              <KeyRound className="h-4 w-4 text-info" aria-hidden="true" />
+              Change Password
             </CardTitle>
-            <CardDescription>Tenant isolation and request protection.</CardDescription>
+            <CardDescription>
+              Re-authenticate with your current password before setting a new one.
+            </CardDescription>
           </CardHeader>
-          <CardContent className="space-y-3 text-xs text-muted-foreground">
-            <div className="flex items-center justify-between">
-              <span>Firestore User Isolation Rules</span>
-              <Badge variant="income">Configured</Badge>
-            </div>
-            <div className="flex items-center justify-between">
-              <span>Firebase App Check</span>
-              <Badge variant={isAppCheckConfigured() ? "income" : "muted"}>
-                {isAppCheckConfigured() ? "Enabled" : "Optional Key Missing"}
-              </Badge>
-            </div>
-            <div className="pt-2">
-              <Link href="/forgot-password">
-                <Button variant="outline" size="sm">
-                  Send Password Reset Email
-                </Button>
-              </Link>
-            </div>
+          <CardContent>
+            <form onSubmit={handleChangePassword} className="space-y-3" noValidate>
+              <div className="space-y-1.5">
+                <Label htmlFor="settings-current-password">Current password</Label>
+                <Input
+                  id="settings-current-password"
+                  type="password"
+                  autoComplete="current-password"
+                  placeholder="Enter current password"
+                  value={currentPassword}
+                  onChange={(e) => setCurrentPassword(e.target.value)}
+                />
+              </div>
+              <div className="space-y-1.5">
+                <Label htmlFor="settings-new-password">New password</Label>
+                <Input
+                  id="settings-new-password"
+                  type="password"
+                  autoComplete="new-password"
+                  placeholder="Enter new password"
+                  value={newPassword}
+                  onChange={(e) => setNewPassword(e.target.value)}
+                />
+              </div>
+              <div className="space-y-1.5">
+                <Label htmlFor="settings-confirm-new-password">
+                  Confirm new password
+                </Label>
+                <Input
+                  id="settings-confirm-new-password"
+                  type="password"
+                  autoComplete="new-password"
+                  placeholder="Confirm new password"
+                  value={confirmNewPassword}
+                  onChange={(e) => setConfirmNewPassword(e.target.value)}
+                />
+              </div>
+              {passwordError ? (
+                <p
+                  role="alert"
+                  className="rounded-lg border border-expense/30 bg-expense/10 px-3 py-2 text-xs text-expense"
+                >
+                  {passwordError}
+                </p>
+              ) : null}
+              <Button type="submit" size="sm" isLoading={changingPassword}>
+                Update Password
+              </Button>
+            </form>
           </CardContent>
         </Card>
       </div>
+
+      {/* Security Status */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <ShieldCheck className="h-4 w-4 text-income" aria-hidden="true" />
+            Security Status
+          </CardTitle>
+          <CardDescription>Tenant isolation and request protection.</CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-3 text-xs text-muted-foreground">
+          <div className="flex items-center justify-between">
+            <span>Firestore User Isolation Rules</span>
+            <Badge variant="income">Configured</Badge>
+          </div>
+          <div className="flex items-center justify-between">
+            <span>Firebase App Check</span>
+            <Badge variant={isAppCheckConfigured() ? "income" : "muted"}>
+              {isAppCheckConfigured() ? "Enabled" : "Optional Key Missing"}
+            </Badge>
+          </div>
+          <div className="pt-2">
+            <Link href="/forgot-password">
+              <Button variant="outline" size="sm">
+                Send Password Reset Email
+              </Button>
+            </Link>
+          </div>
+        </CardContent>
+      </Card>
     </div>
   );
 }

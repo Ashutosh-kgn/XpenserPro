@@ -26,9 +26,13 @@ const demoBudgets = [
 
 export function ProductPreview() {
   return (
-    <div className="glass-surface overflow-hidden rounded-2xl shadow-xl">
+    <div className="glass-surface relative overflow-hidden rounded-2xl border border-white/15 bg-surface/55 shadow-2xl backdrop-blur-2xl">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/[0.08] via-transparent to-income/[0.05]"
+      />
       {/* Window chrome */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-surface-muted/60 px-5 py-3">
+      <div className="relative flex flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-surface-muted/40 px-5 py-3 backdrop-blur-xl">
         <div className="flex items-center gap-2">
           <span className="h-2.5 w-2.5 rounded-full bg-border" aria-hidden="true" />
           <span className="h-2.5 w-2.5 rounded-full bg-border" aria-hidden="true" />
@@ -37,11 +41,16 @@ export function ProductPreview() {
             XpenserPro.app / dashboard
           </span>
         </div>
-        <Badge variant="gold">Demo Data · Illustrative Only</Badge>
+        <Badge
+          variant="gold"
+          className="backdrop-blur-md bg-gold/15 border-gold/30 shadow-sm"
+        >
+          Demo Data · Illustrative Only
+        </Badge>
       </div>
 
       {/* Preview body */}
-      <div className="space-y-5 p-5 sm:p-6">
+      <div className="relative space-y-5 p-5 sm:p-6">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <StatCard
             label="Total Balance"
